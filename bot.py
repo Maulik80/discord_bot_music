@@ -54,9 +54,7 @@ class SilentVCBot(commands.Bot):
 
         app = web.Application()
         app.router.add_get("/", health)
-        app.router.add_head("/", health)
         app.router.add_get("/health", health)
-        app.router.add_head("/health", health)
 
         self.web_runner = web.AppRunner(app)
         await self.web_runner.setup()
